@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --ease-crisp: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid #34D399;
+  outline-offset: 3px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Slim Emerald Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.45);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+/* Staggered Entrance Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-stagger {
+  animation: fadeSlideUp 0.42s var(--ease-crisp) both;
+}
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.07s; }
+.stagger-3 { animation-delay: 0.11s; }
+.stagger-4 { animation-delay: 0.15s; }
+.stagger-5 { animation-delay: 0.19s; }
+.stagger-6 { animation-delay: 0.23s; }
+
+/* Crisp Card Hover Lift */
+.heroes-card {
+  transition: transform 0.25s var(--ease-crisp), box-shadow 0.25s var(--ease-crisp), border-color 0.25s ease;
+}
+.heroes-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -8px rgba(5, 150, 105, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+}
+.dark .heroes-card:hover {
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+/* Sidebar Collapse Transition */
+#sidebar {
+  transition: width 0.28s var(--ease-crisp), transform 0.28s var(--ease-crisp);
+}
+#sidebar.collapsed .sidebar-label {
+  display: none;
+}
+#sidebar.collapsed .sidebar-nav-btn {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+#sidebar.collapsed .brand-wordmark {
+  display: none;
+}
+#sidebar.collapsed .theme-pill {
+  flex-direction: column;
+  padding: 4px;
+  gap: 4px;
+}
+
+/* Modal & Drawer Transitions */
+.modal-backdrop {
+  transition: opacity 0.22s ease;
+}
+.modal-panel {
+  transition: transform 0.26s var(--ease-crisp), opacity 0.22s ease;
+}
+.drawer-panel {
+  transition: transform 0.3s var(--ease-crisp);
+}
+
+/* Custom Checkbox */
+input[type="checkbox"].heroes-check {
+  accent-color: #059669;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stagger { animation: none; }
+  .heroes-card, #sidebar, .modal-backdrop, .modal-panel, .drawer-panel { transition: none; }
+}
