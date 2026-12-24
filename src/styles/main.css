@@ -79,7 +79,7 @@ body {
 
 /* Sidebar Collapse Transition */
 #sidebar {
-  transition: width 0.28s var(--ease-crisp), transform 0.28s var(--ease-crisp);
+  transition: width 0.28s var(--ease-crisp), transform 0.28s var(--ease-crisp), visibility 0.28s;
 }
 #sidebar.collapsed .sidebar-label {
   display: none;
@@ -106,7 +106,13 @@ body {
   transition: transform 0.26s var(--ease-crisp), opacity 0.22s ease;
 }
 .drawer-panel {
-  transition: transform 0.3s var(--ease-crisp);
+  transition: transform 0.3s var(--ease-crisp), visibility 0.3s;
+}
+.drawer-panel.translate-x-full {
+  visibility: hidden;
+}
+@media (width < 64rem) {
+  #sidebar.-translate-x-full { visibility: hidden; }
 }
 
 /* Custom Checkbox */

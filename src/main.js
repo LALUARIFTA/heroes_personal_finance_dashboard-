@@ -162,7 +162,7 @@ function showToast(message, type = 'success') {
   el.innerHTML = `
     <i data-lucide="${iconName}" class="w-4 h-4 shrink-0 ${iconColor}"></i>
     <span class="text-[13px] font-medium flex-1">${escapeHtml(message)}</span>
-    <button onclick="document.getElementById('${id}')?.remove()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+    <button aria-label="Dismiss notification" onclick="document.getElementById('${id}')?.remove()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
       <i data-lucide="x" class="w-3.5 h-3.5"></i>
     </button>
   `;
@@ -384,7 +384,7 @@ function openGlobalSearch() {
       <input id="globalSearchInput" type="text" placeholder="Search transactions, goals, budgets, wallets..."
         oninput="runGlobalSearch(this.value)"
         class="w-full bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none placeholder:text-slate-400" autofocus />
-      <button onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer">
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
@@ -539,7 +539,7 @@ function renderDashboardView(container, animateCountUp = true) {
   const drillChip = state.drilldownFilter
     ? `<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 border border-[#A7F3D0] dark:border-emerald-800 text-xs font-semibold text-[#059669] dark:text-emerald-300">
         <span>Filtered by ${state.drilldownFilter.type}: <strong>${escapeHtml(state.drilldownFilter.value)}</strong></span>
-        <button onclick="clearDrilldown()" class="hover:text-rose-500 cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+        <button aria-label="Clear drilldown filter" onclick="clearDrilldown()" class="hover:text-rose-500 cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
       </div>`
     : '';
 
@@ -1131,7 +1131,7 @@ function openManageWidgetsModal() {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold text-slate-900 dark:text-white">Manage Dashboard Widgets</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="p-5 space-y-3 overflow-y-auto">
       ${items.map(([key, label, desc]) => `
@@ -1154,7 +1154,7 @@ function openQuickActionModal() {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold text-slate-900 dark:text-white">Quick Add to Heroes</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
       <button onclick="closeModal(); openTransactionModal();" class="p-4 rounded-2xl border border-[#E4EFEA] dark:border-[#1F2D33] hover:border-[#059669] hover:bg-[#F3FAF7] dark:hover:bg-emerald-950/30 text-left transition-all cursor-pointer">
@@ -1290,7 +1290,7 @@ function renderTransactionsView(container) {
           <thead>
             <tr class="bg-[#F1FAF6] dark:bg-[#172227] text-[11px] font-bold uppercase tracking-wider text-[#059669] dark:text-emerald-400">
               <th class="py-3 pl-3.5 pr-2 rounded-l-xl w-9">
-                <input type="checkbox" class="heroes-check" ${allPageSelected ? 'checked' : ''} onchange="toggleSelectAllTx(this.checked, [${pageRows.map(r => `'${r.id}'`).join(',')}])" />
+                <input aria-label="Select all transactions on this page" type="checkbox" class="heroes-check" ${allPageSelected ? 'checked' : ''} onchange="toggleSelectAllTx(this.checked, [${pageRows.map(r => `'${r.id}'`).join(',')}])" />
               </th>
               <th class="py-3 px-2 cursor-pointer" onclick="sortTable('transactions','date')">Date ${sortIcon('date')}</th>
               <th class="py-3 px-2 cursor-pointer" onclick="sortTable('transactions','name')">Merchant ${sortIcon('name')}</th>
@@ -1305,7 +1305,7 @@ function renderTransactionsView(container) {
             ${pageRows.map(t => `
               <tr onclick="openTransactionDrawer('${t.id}')" class="hover:bg-[#F3FAF7]/70 dark:hover:bg-slate-800/40 cursor-pointer transition-colors">
                 <td class="py-3 pl-3.5 pr-2" onclick="event.stopPropagation()">
-                  <input type="checkbox" class="heroes-check" ${ui.selected.has(t.id) ? 'checked' : ''} onchange="toggleSelectTx('${t.id}', this.checked)" />
+                  <input aria-label="Select transaction ${escapeHtml(t.name)} on ${escapeHtml(t.displayDate)}" type="checkbox" class="heroes-check" ${ui.selected.has(t.id) ? 'checked' : ''} onchange="toggleSelectTx('${t.id}', this.checked)" />
                 </td>
                 <td class="py-3 px-2 text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(t.displayDate)}</td>
                 <td class="py-3 px-2">
@@ -1399,7 +1399,7 @@ function openTransactionDrawer(id) {
   openDrawer(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold text-slate-900 dark:text-white">Transaction Details</h3>
-      <button onclick="closeDrawer()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close transaction details" onclick="closeDrawer()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div class="p-6 flex-1 overflow-y-auto space-y-5">
       <div class="flex items-center gap-3.5">
@@ -1433,7 +1433,7 @@ function openTransactionModal(editId = null) {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold text-slate-900 dark:text-white">${tx ? 'Edit Transaction' : 'Add Transaction'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveTransactionForm(event, '${editId || ''}')" class="p-5 space-y-4 overflow-y-auto">
       <div class="grid grid-cols-2 gap-3">
@@ -1604,7 +1604,7 @@ function openWalletModal(editId = null) {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">${w ? 'Edit Account' : 'Add New Account'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveWalletForm(event, '${editId || ''}')" class="p-5 space-y-4">
       <div>
@@ -1668,7 +1668,7 @@ function openTransferModal() {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">Transfer Between Accounts</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="executeTransfer(event)" class="p-5 space-y-4">
       <div>
@@ -1771,7 +1771,7 @@ function openGoalQuickFundModal(id) {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">Contribute to ${escapeHtml(g.name)}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="addGoalFunds(event, '${g.id}')" class="p-5 space-y-4">
       <p class="text-xs text-slate-500">Current progress: <strong>${formatCompactMoney(g.saved)}</strong> / ${formatCompactMoney(g.target)}</p>
@@ -1803,7 +1803,7 @@ function openGoalFormModal(editId = null) {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">${g ? 'Edit Saving Goal' : 'New Saving Goal'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveGoalForm(event, '${editId || ''}')" class="p-5 space-y-4">
       <div>
@@ -1948,7 +1948,7 @@ function openBudgetFormModal(editId = null) {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">${b ? 'Edit Budget Category' : 'Add Budget Category'}</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveBudgetForm(event, '${editId || ''}')" class="p-5 space-y-4">
       <div>
@@ -2231,7 +2231,7 @@ function openTicketModal() {
   openModal(`
     <div class="p-5 border-b border-[#E4EFEA] dark:border-[#1F2D33] flex items-center justify-between">
       <h3 class="text-base font-bold">Create Sample Ticket</h3>
-      <button onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button aria-label="Close dialog" onclick="closeModal()" class="p-1.5 rounded-full text-slate-400 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <form onsubmit="saveTicketForm(event)" class="p-5 space-y-4">
       <div>
