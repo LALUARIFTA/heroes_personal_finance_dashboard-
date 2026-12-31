@@ -1,5 +1,7 @@
 # Heroes — Personal Finance Dashboard
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 [Open the live demo](https://laluarifta.github.io/heroes_personal_finance_dashboard-/)
 
 ![Heroes dashboard in dark mode showing balance, money flow, budget, recent transactions, and savings goals](docs/images/dashboard-preview.png)
